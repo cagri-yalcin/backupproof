@@ -109,7 +109,8 @@ What this says, and what it does not:
   goes unnoticed by both, because tar keeps no checksum of the content. That is what `--manifest` is for.
 - "False warnings" are damages after which this restore still gave every file.
 
-The script also corrected BackupProof: at first it missed a zip that Python reads without complaint and
+The numbers move a little from run to run; [CI](https://github.com/cagri-yalcin/backupproof/actions) measures
+them again on every push. The script also corrected BackupProof: at first it missed a zip that Python reads without complaint and
 unzip cannot restore, because a zip describes each file twice and the two did not agree.
 
 On every push the dumps of real PostgreSQL 16 and 18 and MySQL 8.4 servers are checked, cut and restored.

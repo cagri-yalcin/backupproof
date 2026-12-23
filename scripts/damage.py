@@ -49,13 +49,21 @@ def ok(*command: str) -> bool:
     return subprocess.run(command, capture_output=True, check=False).returncode == 0
 
 
+def readable(folder: Path) -> None:
+    """A changed byte may hit the rights of a file; its content is not lost by that."""
+    if folder.exists():
+        ok("chmod", "-R", "u+rwX", str(folder))
+
+
 def restores(archive: Path, original: Digests, out: Path) -> bool:
+    readable(out)
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
     if archive.suffix == ".zip":
         ok("unzip", "-oq", str(archive), "-d", str(out))
     else:
         ok("tar", "-xf", str(archive), "-C", str(out))
+    readable(out)
     return digests(out) == original
 
 
